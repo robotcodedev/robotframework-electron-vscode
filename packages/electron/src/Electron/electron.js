@@ -5,7 +5,7 @@
 // The started applications by browser id, until Browser closes them.
 const applications = new Map();
 
-async function robotframeworkElectronLaunch(executablePath, args, env, cwd, timeout, recordVideo, recordHar, tracing, tracesDir, launchOptions, playwright, adoptContext) {
+async function robotframeworkElectronLaunch(executablePath, args, env, cwd, timeout, recordVideo, recordHar, tracing, launchOptions, playwright, adoptContext) {
     // The options of the application's browser context, as Playwright gets them.
     // Browser keeps them with the context, so that keywords such as Download work.
     // Without colorScheme, Playwright would emulate a light one; null leaves it to the application.
@@ -18,7 +18,6 @@ async function robotframeworkElectronLaunch(executablePath, args, env, cwd, time
         env,
         cwd,
         timeout,
-        tracesDir,
         ...contextOptions,
     });
     try {
