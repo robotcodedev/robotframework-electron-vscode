@@ -250,6 +250,8 @@ class Electron(Browser):
         if env is None:
             env = {k: v for k, v in os.environ.items() if k != "ELECTRON_RUN_AS_NODE"}
         self._load_electron_extension()
+        # Browser 21.0 and 21.1 also give tracesDir. electron.js does not declare it, so Browser drops it
+        # and Playwright keeps the temporary trace files in its own folder.
         recording = self.adopted_context_options(tracing=tracing, recordVideo=record_video, recordHar=record_har)
         # Playwright's names. Options that are not given stay out, so that electron.js's defaults apply.
         launch_options = {

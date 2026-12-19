@@ -87,7 +87,7 @@ async function adoptContext(context, adoptOptions) {
 const bypass = scenario === 'options' || scenario === 'reload-fails';
 const launchOptions = bypass ? { colorScheme: 'dark', locale: 'de-DE', bypassCSP: true } : {};
 const recordVideo = scenario === 'view-first' || scenario === 'first-closed' ? {} : null;
-const launchArguments = ['/electron', [], {}, '/cwd', 1000, recordVideo, null, null, '/traces', launchOptions];
+const launchArguments = ['/electron', [], {}, '/cwd', 1000, recordVideo, null, null, launchOptions];
 robotframeworkElectronLaunch(...launchArguments, playwright, adoptContext)
     .then((result) => ({ result }), (error) => ({ error: error.message }))
     .then((outcome) => {
@@ -123,7 +123,7 @@ async function adoptContext(adoptedContext, options) {
 const page = scenario === 'other-page' ? { context: () => ({}) } : { context: () => context };
 const script = '(electron, arg, window) => [electron.app.getName(), arg, window && window.title]';
 (async () => {
-    const launchArguments = ['/electron', [], {}, '/cwd', 1000, null, null, null, '/traces', {}];
+    const launchArguments = ['/electron', [], {}, '/cwd', 1000, null, null, null, {}];
     await robotframeworkElectronLaunch(...launchArguments, playwright, adoptContext);
     if (scenario === 'closed') await onClose();
     const browserId = scenario === 'unknown' ? 'browser=other' : 'browser=app';
@@ -309,7 +309,7 @@ const scenarios = {
     'find-slashes': () => find('title=/home/user', 300),
 };
 (async () => {
-    const launchArguments = ['/electron', [], {}, '/cwd', 1000, null, null, null, '/traces', {}];
+    const launchArguments = ['/electron', [], {}, '/cwd', 1000, null, null, null, {}];
     await electronJs.robotframeworkElectronLaunch(...launchArguments, playwright, adoptContext);
     return scenarios[scenario]();
 })()
@@ -369,10 +369,10 @@ def test_a_page_that_fails_to_load_again_does_not_fail_the_start(tmp_path):
     assert outcome["calls"] == ["launch", "firstWindow", "reload view", "reload window", "adoptContext"]
 
 
-def test_temporary_trace_files_go_to_the_given_folder(tmp_path):
+def test_temporary_trace_files_are_left_to_playwright(tmp_path):
     outcome = run(tmp_path, "success")
 
-    assert outcome["options"]["launch"]["tracesDir"] == "/traces"
+    assert "tracesDir" not in outcome["options"]["launch"]
 
 
 @pytest.mark.parametrize(
